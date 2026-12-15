@@ -4,6 +4,8 @@ import uiStrings from '../data/ui-strings.json';
 
 const strings: Record<string, { es: string; en: string }> = uiStrings;
 const booksTitle = strings['section.books.title'];
+const prevAria = strings['books.prevAria'];
+const nextAria = strings['books.nextAria'];
 ---
 
 {books.length > 0 && (
@@ -13,21 +15,87 @@ const booksTitle = strings['section.books.title'];
       <span data-i18n-es={booksTitle.es} data-i18n-en={booksTitle.en}>{booksTitle.es}</span>
     </h2>
 
-    <div class="grid-3 reveal-stagger">
-      {books.map((book: any) => (
-        <div class="card book-card">
-          {book.coverImage && (
-            <img src={book.coverImage} alt={`Portada de ${book.title}`} class="book-cover" loading="lazy" />
-          )}
-          <h4 class="book-title">{book.title}</h4>
-          <p class="book-author">{book.author}</p>
-          {book.category && <span class="badge">{book.category}</span>}
-          {book.note && <p class="book-note" data-i18n-es={book.note.es} data-i18n-en={book.note.en}>{book.note.es}</p>}
-        </div>
-      ))}
+    <div class="books-carousel">
+      <button
+        type="button"
+        class="books-nav-btn books-nav-prev"
+        id="books-prev"
+        data-i18n-attr="aria-label"
+        data-i18n-attr-es={prevAria.es}
+        data-i18n-attr-en={prevAria.en}
+        aria-label={prevAria.es}
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="books-list reveal-stagger" id="books-list">
+        {books.map((book: any) => (
+          <div class="card book-card">
+            {book.coverImage && (
+              <img src={book.coverImage} alt={`Portada de ${book.title}`} class="book-cover" loading="lazy" />
+            )}
+            <h4 class="book-title">{book.title}</h4>
+            <p class="book-author">{book.author}</p>
+            {book.category && <span class="badge">{book.category}</span>}
+            {book.note && <p class="book-note" data-i18n-es={book.note.es} data-i18n-en={book.note.en}>{book.note.es}</p>}
+          </div>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        class="books-nav-btn books-nav-next"
+        id="books-next"
+        data-i18n-attr="aria-label"
+        data-i18n-attr-es={nextAria.es}
+        data-i18n-attr-en={nextAria.en}
+        aria-label={nextAria.es}
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
     </div>
   </section>
 )}
+
+<script>
+  function initBooksCarousel() {
+    const list = document.getElementById('books-list');
+    const prevBtn = document.getElementById('books-prev');
+    const nextBtn = document.getElementById('books-next');
+    if (!list || !prevBtn || !nextBtn) return;
+
+    function updateButtons() {
+      if (!list) return;
+      const maxScroll = list.scrollWidth - list.clientWidth;
+      prevBtn?.toggleAttribute('disabled', list.scrollLeft <= 4);
+      nextBtn?.toggleAttribute('disabled', list.scrollLeft >= maxScroll - 4);
+    }
+
+    // The visible page excludes the horizontal padding reserved for the glow
+    function pageWidth() {
+      if (!list) return 0;
+      const padding = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      return list.clientWidth - padding * 2;
+    }
+
+    function scrollByPage(direction: number) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list?.scrollBy({
+        left: direction * pageWidth(),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
+
+    prevBtn.addEventListener('click', () => scrollByPage(-1));
+    nextBtn.addEventListener('click', () => scrollByPage(1));
+    list.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+  }
+
+  initBooksCarousel();
+  document.addEventListener('astro:after-swap', initBooksCarousel);
+</script>
 
 <style>
   /* Rounded container (replaces the straight full-width band and its divider lines) */
@@ -39,6 +107,8 @@ const booksTitle = strings['section.books.title'];
   }
 
   .book-card {
+    flex: 0 0 calc((100% - 2 * var(--space-lg)) / 3);
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -46,9 +116,92 @@ const booksTitle = strings['section.books.title'];
     gap: var(--space-sm);
   }
 
+  .books-carousel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  /* Same single-row scroller as the certifications carousel: the padding/negative margin
+     leaves room for the cards' glow and hover lift inside the overflow container. */
+  .books-list {
+    --glow-room-x: var(--space-lg);
+    --glow-room-y: 4rem;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: var(--space-lg);
+    padding: var(--glow-room-y) var(--glow-room-x);
+    margin: calc(var(--glow-room-y) * -1) calc(var(--glow-room-x) * -1);
+    scroll-padding-inline: var(--glow-room-x);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .books-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .books-nav-btn {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur));
+    border: 1px solid var(--glass-border);
+    color: var(--accent-color);
+    font-size: var(--text-lg);
+    cursor: pointer;
+    box-shadow: var(--glow-shadow);
+    transition: transform var(--transition-fast),
+                box-shadow var(--transition-normal),
+                opacity var(--transition-fast);
+  }
+
+  .books-nav-btn:hover:not(:disabled),
+  .books-nav-btn:focus-visible:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: var(--glow-shadow-hover);
+  }
+
+  .books-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 768px) {
+    .book-card {
+      flex-basis: calc((100% - var(--space-lg)) / 2);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .book-card {
+      flex-basis: 100%;
+    }
+
+    .books-nav-btn {
+      width: 36px;
+      height: 36px;
+      font-size: var(--text-base);
+    }
+  }
+
   .book-cover {
-    width: 190px;
-    height: 270px;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    aspect-ratio: 190 / 270;
     object-fit: cover;
     border-radius: 2px var(--radius-sm) var(--radius-sm) 2px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);

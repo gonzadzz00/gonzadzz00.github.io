@@ -27,6 +27,8 @@
   "certifications.prevAria": { "es": "Certificación anterior", "en": "Previous certification" },
   "certifications.nextAria": { "es": "Siguiente certificación", "en": "Next certification" },
 
+  "books.prevAria": { "es": "Libro anterior", "en": "Previous book" },
+  "books.nextAria": { "es": "Siguiente libro", "en": "Next book" },
   "section.books.title": { "es": "Libros", "en": "Books" },
 
   "section.projects.title": { "es": "Proyectos", "en": "Projects" },

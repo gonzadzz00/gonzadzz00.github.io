@@ -28,5 +28,25 @@
       "es": "Enseña cómo diseñar, construir, evaluar y optimizar aplicaciones con modelos fundacionales de Inteligencia Artificial, incluyendo prompting, RAG, fine-tuning, datos y despliegue eficiente.",
       "en": "Teaches how to design, build, evaluate, and optimize applications built on foundation AI models, including prompting, RAG, fine-tuning, data, and efficient deployment."
     }
+  },
+  {
+    "title": "Building Applications with AI Agents",
+    "author": "Michael Albada",
+    "coverImage": "/icon/building_ai_agents.jfif",
+    "category": "AI Agents",
+    "note": {
+      "es": "Guía para diseñar y construir sistemas multiagente: patrones de arquitectura, uso de herramientas, orquestación, memoria, evaluación y puesta en producción.",
+      "en": "A guide to designing and building multiagent systems: architecture patterns, tool use, orchestration, memory, evaluation, and production deployment."
+    }
+  },
+  {
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "coverImage": "/icon/designing_data_intensive.webp",
+    "category": "Data Engineering",
+    "note": {
+      "es": "Fundamentos de los sistemas de datos modernos: almacenamiento, replicación, particionado, transacciones, procesamiento por lotes y en streaming, y sistemas distribuidos.",
+      "en": "Foundations of modern data systems: storage, replication, partitioning, transactions, batch and stream processing, and distributed systems."
+    }
   }
 ]
