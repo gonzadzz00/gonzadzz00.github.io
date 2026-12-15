@@ -1,5 +1,5 @@
 ---
-import certifications from '../data/certifications.json';
+import certificationsData from '../data/certifications.json';
 import uiStrings from '../data/ui-strings.json';
 
 const strings: Record<string, { es: string; en: string }> = uiStrings;
@@ -7,6 +7,11 @@ const certsTitle = strings['section.certifications.title'];
 const verifyButton = strings['certifications.verifyButton'];
 const prevAria = strings['certifications.prevAria'];
 const nextAria = strings['certifications.nextAria'];
+
+// Newest first: by year, ties broken by `order` (higher = added later).
+const certifications = [...certificationsData].sort(
+  (a: any, b: any) => Number(b.date) - Number(a.date) || b.order - a.order,
+);
 ---
 
 {certifications.length > 0 && (

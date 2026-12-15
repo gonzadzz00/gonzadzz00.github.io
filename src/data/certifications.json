@@ -96,5 +96,23 @@
     "date": "2026",
     "verificationUrl": "https://xam.humai.lat/certificate/ff2535a1-49a7-4fcb-ae37-5febec0e26e2",
     "order": 5
+  },
+  {
+    "id": "utdt-arquitectura-agentes-ia",
+    "name": { "es": "Arquitectura de Agentes de IA", "en": "AI Agent Architecture" },
+    "issuer": "UTDT",
+    "certificateImage": "/icon/certificado-arq-agentes-ia-utdt.png",
+    "date": "2026",
+    "verificationUrl": "https://view.pok.tech/social/56a15d52-ad50-4342-8b81-ca9360e29cd8/4cf7c71582ab8b98a19b6eec27206c3249e7ac8c1bebbf8444f572438da446f4927e28df53c4be877426846d7b827bc959ceddfc965dc95d33733c56b40ff51c",
+    "order": 6
+  },
+  {
+    "id": "udemy-langchain-langgraph",
+    "name": { "es": "Agentes de IA con LangChain y LangGraph", "en": "AI Agents with LangChain and LangGraph" },
+    "issuer": "Udemy",
+    "certificateImage": "/icon/certificado-udemy-langchain.jpg",
+    "date": "2026",
+    "verificationUrl": "https://www.udemy.com/certificate/UC-c2ec1e4d-56c5-440d-8c62-836df0916484/",
+    "order": 7
   }
 ]
