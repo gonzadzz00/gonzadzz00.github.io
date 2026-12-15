@@ -1,16 +1,1 @@
-[
-  {
-    "id": "hero-brain",
-    "kind": "model3d",
-    "title": "Brain",
-    "author": "J-Toastie",
-    "sourceUrl": "https://poly.pizza/m/YihDCHsOPO",
-    "license": "CC-BY",
-    "attributionRequired": true,
-    "file": "public/models/hero-brain.glb",
-    "usedIn": [
-      "about"
-    ],
-    "sizeBytes": 121876
-  }
-]
+[]

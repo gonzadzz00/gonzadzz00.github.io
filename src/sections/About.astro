@@ -4,7 +4,6 @@ import focusAreas from '../data/focus-areas.json';
 import techStack from '../data/tech-stack.json';
 import uiStrings from '../data/ui-strings.json';
 import Illustration from '../components/Illustration.astro';
-import BrainScene from '../components/BrainScene.astro';
 
 const strings: Record<string, { es: string; en: string }> = uiStrings;
 const aboutTitle = strings['section.about.title'];
@@ -29,11 +28,6 @@ const techStackTitle = strings['section.about.techStack'];
         ))}
       </div>
     </div>
-    <BrainScene
-      modelSrc="/models/hero-brain.glb"
-      posterSrc="/images/hero-poster.webp"
-      floatingIcons={['Python', 'PyTorch', 'Apache Airflow', 'n8n', 'Docker', 'LangChain']}
-    />
   </div>
 
   <h3 class="subsection-title">
@@ -105,10 +99,6 @@ const techStackTitle = strings['section.about.techStack'];
 
   .about-intro {
     margin-bottom: var(--space-2xl);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
-    gap: var(--space-2xl);
-    align-items: center;
   }
 
   .about-bio {
@@ -181,16 +171,6 @@ const techStackTitle = strings['section.about.techStack'];
   .focus-art {
     width: 96px;
     margin-bottom: var(--space-sm);
-  }
-
-  @media (max-width: 900px) {
-    .about-intro {
-      grid-template-columns: 1fr;
-    }
-
-    .about-intro :global(.brain-scene) {
-      width: min(80vw, 320px);
-    }
   }
 
   .about-bio p {
